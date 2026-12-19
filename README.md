@@ -72,13 +72,12 @@ mkdir -p .local/minecraft/26.3 \
 
 #### 4.2 Download the pinned `26.3` manifest
 ```bash
-MANIFEST_URL="[https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json](https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json)"
-
-curl -fsSL "$MANIFEST_URL" -o .local/minecraft/26.3/manifest.json
+curl -fsSL https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json -o .local/minecraft/26.3/manifest.json
 cp .local/minecraft/26.3/manifest.json ~/.minecraft/versions/26.3/26.3.json
 ```
 
 #### 4.3 Download client JAR, server JAR, and asset index
+
 ```bash
 MANIFEST=".local/minecraft/26.3/manifest.json"
 
