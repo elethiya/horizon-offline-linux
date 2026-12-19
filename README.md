@@ -11,9 +11,9 @@ Instructions and scripts to download and verify the pinned **Minecraft 26.3** fi
 ## 1. Install System Dependencies
 
 > **Notes (add your links before publishing):**
-> - Video walkthrough: `<!-- TODO: add YouTube link -->`
-> - Windows guide: `<!-- TODO: add Windows repo link -->`
-> - Android guide: `<!-- TODO: add Android video link -->`
+> - Video walkthrough: `<!-- Coming Soon | YouTube link -->`
+> - Windows guide: `<!-- Coming Soon | Windows repo link -->`
+> - Android guide: `<!-- Coming Soon | Android video link -->`
 
 ### Debian / Ubuntu (and derivatives)
 ```bash
