@@ -33,7 +33,7 @@ sudo pacman -S --needed git curl wget jq python
 Original repository: https://github.com/gerdaroot/Horizon-Offline-launcher
 
 ```bash
-curl -fsSL [https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh](https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh) | sh
+curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh
 ```
 
 ---
