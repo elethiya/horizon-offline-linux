@@ -1,34 +1,68 @@
-### 1. Downlaod the system dependency first
+# Minecraft 26.3 Downloader for Horizon Offline Launcher (Linux)
 
-NOTE: for beeter understanding this guid watch this video on youtube
-Link: 
+Instructions and scripts to download and verify the pinned **Minecraft 26.3** files expected by `horizon-prepare` (matching the SHA-1 hashes in `research-lock.json`).
 
-NOTE: if you are using Windows then open this repo
-Link: 
+> **Scripts included (legacy):**
+> - **`sc1.py`** (formerly `appV1.py`) — Minimal single-threaded script that downloads Linux Java libraries into `~/.minecraft/libraries`.
+> - **`sc2.py`** (formerly `appV2.py`) — Parallel script that downloads version JSON, client JAR, Linux libraries, and assets with SHA-1 verification.
 
-NOTE: if you are using Android then open this Video
-Link: 
+---
 
-For debian, Ubuntu (all debain based distros)
+## 1. Install System Dependencies
 
-```sudo apt install git curl wget python```
+> **Notes (add your links before publishing):**
+> - Video walkthrough: `<!-- TODO: add YouTube link -->`
+> - Windows guide: `<!-- TODO: add Windows repo link -->`
+> - Android guide: `<!-- TODO: add Android video link -->`
 
-For Arch linux based distros
+### Debian / Ubuntu (and derivatives)
+```bash
+sudo apt update
+sudo apt install -y git curl wget jq python3
+```
 
-```sudo pacman -S git curl wget python```
+### Arch Linux (and derivatives)
+```bash
+sudo pacman -S --needed git curl wget jq python
+```
 
-### 2. now install the Horizon Offline launcher for linux
+---
 
-(orignal repo link https://github.com/gerdaroot/Horizon-Offline-launcher)
+## 2. Install Horizon Offline Launcher (Linux)
 
-```curl -fsSL https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh | sh```
+Original repository: https://github.com/gerdaroot/Horizon-Offline-launcher
 
-## 5. Download Pinned Minecraft 26.3 Files
+```bash
+curl -fsSL [https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh](https://github.com/gerdaroot/Horizon-Offline-Launcher/releases/latest/download/install.sh) | sh
+```
 
-`horizon-prepare` checks the exact SHA-1 hashes in `research-lock.json`, so the files must match exactly.
+---
 
-### 5.1 Create the cache folders
+## 3. Set Your Working Paths
 
+Define `ENGINE` before running the manual steps below:
+
+```bash
+export ENGINE="$PWD"
+```
+
+---
+
+## 4. Download Pinned Minecraft 26.3 Files
+
+### Using `sc2.py` (Legacy `appV2.py` — Full Parallel Fetch)
+
+```bash
+# Default: Horizon launcher's linked Minecraft folder
+python3 sc2.py
+
+# Or target a specific Minecraft directory
+python3 sc2.py ~/.minecraft
+```
+
+### Manual Step-by-Step
+
+#### 4.1 Create cache and Minecraft folders
 ```bash
 cd "$ENGINE"
 mkdir -p .local/minecraft/26.3 \
@@ -36,45 +70,42 @@ mkdir -p .local/minecraft/26.3 \
          ~/.minecraft/assets/indexes
 ```
 
-### 5.2 Download the pinned 26.3 manifest
-
+#### 4.2 Download the pinned `26.3` manifest
 ```bash
-curl -s "https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json" \
-  -o .local/minecraft/26.3/manifest.json
+MANIFEST_URL="[https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json](https://piston-meta.mojang.com/v1/packages/11f1aefe473eefba0af62e3286c33b692807b2eb/26.3.json)"
 
+curl -fsSL "$MANIFEST_URL" -o .local/minecraft/26.3/manifest.json
 cp .local/minecraft/26.3/manifest.json ~/.minecraft/versions/26.3/26.3.json
 ```
 
-### 5.3 Download client JAR, server JAR, and asset index
-
+#### 4.3 Download client JAR, server JAR, and asset index
 ```bash
 MANIFEST=".local/minecraft/26.3/manifest.json"
 
 # Client JAR
-curl -L "$(jq -r '.downloads.client.url' "$MANIFEST")" \
+curl -fSL "$(jq -r '.downloads.client.url' "$MANIFEST")" \
   -o ~/.minecraft/versions/26.3/26.3.jar
 
 # Server JAR
-curl -L "$(jq -r '.downloads.server.url' "$MANIFEST")" \
+curl -fSL "$(jq -r '.downloads.server.url' "$MANIFEST")" \
   -o "$ENGINE/server-26.3.jar"
 
 # Asset index 34.json
-curl -s "$(jq -r '.assetIndex.url' "$MANIFEST")" \
+curl -fsSL "$(jq -r '.assetIndex.url' "$MANIFEST")" \
   -o ~/.minecraft/assets/indexes/34.json
 ```
 
-### 5.4 Download the Linux Java libraries
+#### 4.4 Download Linux Java libraries (`sc1.py` — Legacy `appV1.py`)
+```bash
+python3 sc1.py
+```
 
-```nano paaV1.py```
+---
 
-```python appV1.py```
-
-### ✅ Verify
+## 5. Verify Downloads
 
 ```bash
 sha1sum ~/.minecraft/versions/26.3/26.3.jar ~/.minecraft/versions/26.3/26.3.json
 ```
-```nano appV2.py```
 
-```python appV2.py```
-
+Once all files pass verification, run **Prepare** again in the Horizon Offline Launcher.
